@@ -14,8 +14,12 @@
 
 A one-click, floating-panel plugin for **Sunbird** on **Discord Phoenix** (Discord's native Rust client) that auto-accepts eligible Quests and progresses them in parallel — including 700 Orbs Quests — directly inside the client with no DevTools console scripting required.
 
+[![Download Plugin (v1.0.0)](https://img.shields.io/badge/Download%20Plugin-v1.0.0%20%28.js%29-238636?style=for-the-badge&logo=javascript&logoColor=white)](https://raw.githubusercontent.com/Lovelycrxshx/Discord-phonix-quest-complete/main/Discord-phoenix-quest-complete.js)
+
+<sub>Right-click the button and choose <strong>Save link as...</strong> to save <code>Discord-phoenix-quest-complete.js</code>, or copy the link for Sunbird's <strong>Install from URL</strong> option.</sub>
+
 > [!NOTE]
-> This plugin is built specifically for **Discord Phoenix (native Rust client) with [Sunbird](https://github.com/sunbird-tools/sunbird)**, not the legacy Electron desktop client or browser DevTools console. Download the plugin file directly here: [`Discord-phoenix-quest-complete.js`](./Discord-phoenix-quest-complete.js).
+> This plugin is built specifically for **Discord Phoenix (native Rust client) with [Sunbird](https://github.com/sunbird-tools/sunbird)**, not the legacy Electron desktop client or browser DevTools console. Source file: [`Discord-phoenix-quest-complete.js`](./Discord-phoenix-quest-complete.js).
 
 ---
 
