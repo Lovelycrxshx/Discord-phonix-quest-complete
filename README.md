@@ -11,12 +11,18 @@
 ![Mod](https://img.shields.io/badge/Mod-Sunbird-orange)
 ![Runtime](https://img.shields.io/badge/Runtime-QuickJS-yellow)
 ![Version](https://img.shields.io/badge/Version-1.0.0-blue)
+![GitHub Stars](https://img.shields.io/github/stars/Lovelycrxshx/Discord-phonix-quest-complete?style=flat&color=gold)
+![GitHub Issues](https://img.shields.io/github/issues/Lovelycrxshx/Discord-phonix-quest-complete?style=flat)
 
 A one-click, floating-panel plugin for **Sunbird** on **Discord Phoenix** (Discord's native Rust client) that auto-accepts eligible Quests and progresses them in parallel — including 700 Orbs Quests — directly inside the client with no DevTools console scripting required.
 
 [![Download Plugin (v1.0.0)](https://img.shields.io/badge/Download%20Plugin-v1.0.0%20%28.js%29-238636?style=for-the-badge&logo=javascript&logoColor=white)](https://raw.githubusercontent.com/Lovelycrxshx/Discord-phonix-quest-complete/main/Discord-phoenix-quest-complete.js)
 
-<sub>Right-click the button and choose <strong>Save link as...</strong> to save <code>Discord-phoenix-quest-complete.js</code>, or copy the link for Sunbird's <strong>Install from URL</strong> option.</sub>
+<sub>Right-click the button and choose <strong>Save link as...</strong> to save <code>Discord-phoenix-quest-complete.js</code>, or paste the URL below into Sunbird's <strong>Install from URL</strong> option:</sub>
+
+```text
+https://raw.githubusercontent.com/Lovelycrxshx/Discord-phonix-quest-complete/main/Discord-phoenix-quest-complete.js
+```
 
 > [!NOTE]
 > This plugin is built specifically for **Discord Phoenix (native Rust client) with [Sunbird](https://github.com/sunbird-tools/sunbird)**, not the legacy Electron desktop client or browser DevTools console. Source file: [`Discord-phoenix-quest-complete.js`](./Discord-phoenix-quest-complete.js).
@@ -78,6 +84,17 @@ You can halt execution at any time by clicking the **Stop** button on the panel 
 - **Desktop Header Escalation** — Automatically retries stalled heartbeat Quests with desktop client headers after 2 stall beats.
 - **Mobile & Desktop Aware** — Uses platform-appropriate icons and controls via `phoenix.ui`.
 
+### How This Compares to Legacy Console Scripts
+
+| Feature | This Sunbird Plugin | Legacy Electron Console Script |
+| :--- | :---: | :---: |
+| Works on **Discord Phoenix** (Rust / QuickJS) | Yes | No (requires Electron webpack internals) |
+| One-click install & persistent UI | Yes | No (paste into DevTools each time) |
+| Auto-accepts eligible Quests | Yes | No (manual enrollment required) |
+| Runs multiple Quests in parallel | Yes | Sequential queue |
+| Native floating status panel & Stop button | Yes | Console logs only |
+| Mobile-aware controls (`phoenix.ui`) | Yes | Desktop only |
+
 ---
 
 ## Controls & Shortcuts
@@ -137,6 +154,42 @@ Configure these options by clicking the gear icon next to the plugin in **Sunbir
 
 ---
 
+## Troubleshooting & FAQ
+
+<details>
+<summary><strong>"Running Quests" button doesn't appear</strong></summary>
+
+1. Open **User Settings → Sunbird Settings → Plugins**.
+2. Confirm **QUEST** (`Discord-phoenix-quest-complete.js`) is toggled **Enabled**.
+3. Click **Reload All** at the top of the Sunbird Plugins page, or press `Ctrl+Alt+Q` / run `/quests-run`.
+
+</details>
+
+<details>
+<summary><strong>A Quest shows <code>no progress</code> or takes several minutes</strong></summary>
+
+Some play/stream Quests are **time-gated server-side** by Discord. The plugin probes at ~1s first and automatically switches to the steady heartbeat interval (default `20000 ms`) when progress tracks real time. With **Parallel processing** enabled, multiple time-gated Quests still progress together. If a Quest stalls after `Max stall beats` (default `6`), it stops cleanly — check plugin logs in Sunbird DevTools (`Ctrl+Shift+X` / `Cmd+Shift+X`).
+
+</details>
+
+<details>
+<summary><strong>Hit a rate limit (<code>429</code>) during auto-accept</strong></summary>
+
+The plugin automatically respects Discord's `retry_after` header and retries enrolling up to 2 times before moving on to already-accepted Quests so your pass can still continue.
+
+</details>
+
+<details>
+<summary><strong>How to update or uninstall</strong></summary>
+
+Open **Sunbird Settings → Plugins**, select the plugin, and use **Update** or **Uninstall** (or re-import the latest `Discord-phoenix-quest-complete.js` from this repository). See [`CHANGELOG.md`](./CHANGELOG.md) for release notes.
+
+</details>
+
+---
+
 ## Disclaimer
 
 This project is an unofficial community plugin and is **not affiliated with, endorsed by, or supported by Discord or Sunbird**. Use responsibly and keep the Quest suspension risk at the top of this page in mind.
+
+Found a bug or a newly added Quest type? [Open an issue](https://github.com/Lovelycrxshx/Discord-phonix-quest-complete/issues/new/choose) with your Sunbird version and logs (never share your Discord token).

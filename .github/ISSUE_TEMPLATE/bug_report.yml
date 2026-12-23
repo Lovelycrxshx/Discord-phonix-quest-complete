@@ -1,0 +1,48 @@
+name: Bug Report
+description: Report a broken Quest, UI issue, or error with the plugin in Sunbird / Discord Phoenix
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue. Please include details from **Settings → Sunbird → Plugins** or DevTools logs (`Ctrl+Shift+X` / `Cmd+Shift+X`).
+        **Reminder:** Never paste your Discord token or private account data.
+  - type: input
+    id: sunbird_version
+    attributes:
+      label: Sunbird Version
+      placeholder: e.g. v0.8.7
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows (x86-64)
+        - Windows (ARM64)
+        - Linux (x86-64 / ARM64)
+        - macOS (Apple Silicon / Intel)
+        - Android
+        - iOS
+    validations:
+      required: true
+  - type: input
+    id: quest_info
+    attributes:
+      label: Quest Name & Task Type (if applicable)
+      placeholder: e.g. PLAY_ON_DESKTOP, WATCH_VIDEO, ACHIEVEMENT_IN_ACTIVITY
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Plugin Logs
+      description: Paste any relevant lines from Sunbird's console/logs (remove personal information first).
+      render: text

@@ -1,0 +1,17 @@
+name: Feature Request
+description: Suggest an improvement, new Quest task type, or UI enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Briefly describe the feature or improvement you'd like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details / Use Case
+      description: Explain how this helps Sunbird / Discord Phoenix users (include task type names if relevant).
